@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Gestion des annonces · UMBB{% endblock %}
+{% block content %}
+<div class="section-heading"><div><p class="eyebrow">Administration</p><h1>Gestion des annonces</h1></div><a class="button" href="{{ url_for('announcement_new') }}">Ajouter une annonce</a></div>
+<p><a href="{{ url_for('admin_logout') }}">Se déconnecter</a></p>
+<div class="cards">
+  {% for item in announcements %}
+    <article class="card"><p class="date">{{ format_date(item.created_at) }}</p><h2>{{ item.title }}</h2><p>{{ item.body }}</p>
+      <div class="actions"><a href="{{ url_for('announcement_edit', announcement_id=item.id) }}">Modifier</a>
+        <form method="post" action="{{ url_for('announcement_delete', announcement_id=item.id) }}" onsubmit="return confirm('Supprimer cette annonce ?')"><button class="link-button" type="submit">Supprimer</button></form>
+      </div>
+    </article>
+  {% else %}<p>Aucune annonce pour le moment.</p>{% endfor %}
+</div>
+{% endblock %}

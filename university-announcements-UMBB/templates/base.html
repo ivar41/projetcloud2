@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Faculté des Sciences · UMBB{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{{ url_for('home') }}"><span class="brand-mark">U</span><span>UMBB <small>Faculté des Sciences</small></span></a>
+    <nav>
+      <a href="{{ url_for('home') }}">Accueil</a>
+      <a href="{{ url_for('departments') }}">Départements</a>
+      <a href="{{ url_for('announcements') }}">Annonces</a>
+      <a href="{{ url_for('admin_login') }}">Administration</a>
+    </nav>
+  </header>
+  <main class="container">
+    {% for message in get_flashed_messages() %}
+      <p class="notice">{{ message }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer>
+    <span>Université M’Hamed Bougara de Boumerdès · Faculté des Sciences</span>
+    <a href="https://umbb.univ-boumerdes.dz/universite/facultes-et-instituts/" target="_blank" rel="noopener">Site officiel de l’UMBB</a>
+  </footer>
+</body>
+</html>

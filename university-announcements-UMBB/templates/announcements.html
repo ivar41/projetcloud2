@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Annonces · Faculté des Sciences UMBB{% endblock %}
+{% block content %}
+<p class="eyebrow">Faculté des Sciences</p><h1>Annonces</h1>
+<div class="cards">
+  {% for item in announcements %}
+    <article class="card"><p class="date">{{ format_date(item.created_at) }}</p><h2>{{ item.title }}</h2><p>{{ item.body }}</p></article>
+  {% else %}<p class="empty">Aucune annonce publiée pour le moment.</p>{% endfor %}
+</div>
+{% endblock %}

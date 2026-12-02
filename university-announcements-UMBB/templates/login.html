@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Connexion · Administration UMBB{% endblock %}
+{% block content %}
+<section class="form-card"><p class="eyebrow">Espace réservé</p><h1>Connexion administrateur</h1>
+  <form method="post">
+    <label for="password">Mot de passe</label>
+    <input id="password" name="password" type="password" required>
+    <button class="button" type="submit">Se connecter</button>
+  </form>
+</section>
+{% endblock %}

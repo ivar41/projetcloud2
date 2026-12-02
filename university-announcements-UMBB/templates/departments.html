@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Départements · Faculté des Sciences UMBB{% endblock %}
+{% block content %}
+<p class="eyebrow">Campus sud · Boumerdès</p><h1>Départements</h1>
+<p class="intro">Les six départements indiqués par l’Université M’Hamed Bougara pour la Faculté des Sciences.</p>
+<div class="cards">
+  {% for department in departments %}
+    <article class="card department-card"><p class="eyebrow">Faculté des Sciences</p><h2>{{ department.name }}</h2><p>{{ department.description }}</p></article>
+  {% else %}<p>Aucun département n’a été ajouté.</p>{% endfor %}
+</div>
+<p class="source-note">Source : <a href="https://umbb.univ-boumerdes.dz/universite/facultes-et-instituts/" target="_blank" rel="noopener">page officielle Facultés et instituts</a> et <a href="https://fs.univ-boumerdes.dz/presentation-de-la-faculte/" target="_blank" rel="noopener">présentation de la Faculté des Sciences</a>.</p>
+{% endblock %}

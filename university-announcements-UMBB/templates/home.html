@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Accueil · Faculté des Sciences UMBB{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">Université M’Hamed Bougara · Boumerdès</p>
+  <h1>Faculté des Sciences</h1>
+  <p>Retrouvez les départements de la faculté et consultez les dernières annonces.</p>
+  <a class="button" href="{{ url_for('departments') }}">Voir les départements</a>
+</section>
+<section class="section-heading">
+  <div><p class="eyebrow">Informations récentes</p><h2>Dernières annonces</h2></div>
+  <a href="{{ url_for('announcements') }}">Toutes les annonces</a>
+</section>
+<div class="cards">
+  {% for item in announcements %}
+    <article class="card"><p class="date">{{ format_date(item.created_at) }}</p><h3>{{ item.title }}</h3><p>{{ item.body }}</p></article>
+  {% else %}
+    <p class="empty">Aucune annonce publiée pour le moment.</p>
+  {% endfor %}
+</div>
+<p class="source-note">Les informations de la faculté proviennent du <a href="https://umbb.univ-boumerdes.dz/universite/facultes-et-instituts/" target="_blank" rel="noopener">site officiel de l’UMBB</a>.</p>
+{% endblock %}
