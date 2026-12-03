@@ -8,5 +8,13 @@
     <article class="card department-card"><p class="eyebrow">Faculté des Sciences</p><h2>{{ department.name }}</h2><p>{{ department.description }}</p></article>
   {% else %}<p>Aucun département n’a été ajouté.</p>{% endfor %}
 </div>
-<p class="source-note">Source : <a href="https://umbb.univ-boumerdes.dz/universite/facultes-et-instituts/" target="_blank" rel="noopener">page officielle Facultés et instituts</a> et <a href="https://fs.univ-boumerdes.dz/presentation-de-la-faculte/" target="_blank" rel="noopener">présentation de la Faculté des Sciences</a>.</p>
+
+.brand-logo {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+}
+
 {% endblock %}
