@@ -29,7 +29,6 @@ def get_db():
     return psycopg.connect(DATABASE_URL, row_factory=dict_row)
 
 def initialize_database():
-    """Create the tables and add the official Faculty of Sciences departments."""
     with get_db() as db:
         db.execute(
             """
@@ -68,7 +67,6 @@ def initialize_database():
 
 
 def initialize_abase():
-    """Create the tables and add the official Faculty of Sciences departments."""
     with get_db() as db:
         db.execute(
             """
