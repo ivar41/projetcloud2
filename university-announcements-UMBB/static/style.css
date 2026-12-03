@@ -10,15 +10,25 @@ a { color: #087343; }
 .site-header {
   background: #fff;
   border-bottom: 3px solid #0b7547;
-  padding: 14px max(24px, calc((100% - 1080px) / 2));
+  padding: 10px max(24px, calc((100% - 1080px) / 2));
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 22px;
+  min-height: 85px;
 }
 .brand { display: flex; align-items: center; gap: 10px; color: #075a38; font-size: 18px; font-weight: bold; text-decoration: none; }
 .brand small { display: block; margin-top: 3px; color: #687a70; font-size: 11px; font-weight: normal; }
 .brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border: 2px solid #0b7547; border-radius: 50%; color: #0b7547; }
+
+.brand-logo {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+}
+
 nav { display: flex; gap: 21px; flex-wrap: wrap; }
 nav a { color: #35483e; text-decoration: none; font-size: 14px; }
 nav a:hover, a:hover { color: #06472d; }
