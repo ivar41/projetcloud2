@@ -8,7 +8,14 @@
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="{{ url_for('home') }}"><span class="brand-mark">Sida</span><span>UMBB <small>Faculté des Sciences</small></span></a>
+    
+<a class="brand" href="{{ url_for('home') }}">
+    <img src="{{ url_for('static', filename='Logo-umbb-crsic.png') }}"
+         alt="Logo UMBB"
+         class="brand-logo">
+    <span>UMBB <small>Faculté des Sciences</small></span>
+</a>
+
     <nav>
       <a href="{{ url_for('home') }}">Accueil</a>
       <a href="{{ url_for('departments') }}">Départements</a>
