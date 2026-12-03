@@ -14,7 +14,7 @@ DATABASE_URL = os.getenv(
 )
 ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "admin123")
 
-# Names and study areas are taken from the official Faculty of Sciences pages.
+
 DEPARTMENTS = [
     ("Mathématiques", "Filières publiées : Mathématique et Mathématiques appliquées."),
     ("Physique", "Rattaché au domaine Sciences de la matière."),
@@ -218,7 +218,7 @@ def add_helpers():
 
 
 if __name__ == "__main__":
-    # Render runs migrations during startup too; retries allow Postgres to start first.
+    
     import time
 
     for attempt in range(10):
