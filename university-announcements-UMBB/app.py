@@ -144,7 +144,7 @@ def admin_login():
         if request.form.get("password") == ADMIN_PASSWORD:
             session["is_admin"] = True
             return redirect(url_for("admin_announcements"))
-        flash("Mot de passe incorrect. Réessayez.")
+        flash("Mot de passe incorrect. Réessayez.", "error")
     return render_template("login.html")
 
 
